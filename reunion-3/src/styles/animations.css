@@ -1,0 +1,164 @@
+/* Custom Animations */
+
+@keyframes falling-petals {
+  0% {
+    transform: translateY(-100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) translateY(50px);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-glow {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-gentle {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Utility Classes */
+.animate-fade-in {
+  animation: fade-in 1s ease-out forwards;
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out forwards;
+}
+
+.animate-slide-glow {
+  animation: slide-glow 3s ease-in-out infinite;
+}
+
+.animate-pulse-gentle {
+  animation: pulse-gentle 3s ease-in-out infinite;
+}
+
+.shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+/* Falling Petals */
+.falling-petals-overlay {
+  pointer-events: none;
+}
+
+.falling-petal {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(45deg, #B76E79, #D4A5B3);
+  border-radius: 50% 0 50% 0;
+  animation: falling-petals linear forwards;
+  opacity: 0.8;
+}
+
+.falling-petal::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 2px;
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(45deg, #D4A5B3, #B76E79);
+  border-radius: 0 50% 0 50%;
+  transform: rotate(45deg);
+}
+
+/* Glow Effects */
+.glow-button {
+  box-shadow: 0 0 20px rgba(183, 110, 121, 0.3);
+}
+
+.glow-button:hover {
+  box-shadow: 0 0 30px rgba(183, 110, 121, 0.5);
+}
+
+.shadow-romantic {
+  box-shadow: 0 20px 40px rgba(183, 110, 121, 0.1);
+}
+
+.shadow-romantic-glow {
+  box-shadow: 
+    0 20px 40px rgba(183, 110, 121, 0.2),
+    0 0 0 1px rgba(183, 110, 121, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Font Imports */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap');
