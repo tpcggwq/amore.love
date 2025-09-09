@@ -352,6 +352,148 @@
          border-color: rgba(228, 64, 95, 0.5);
          transform: translateY(-2px);
        }
+
+       /* Reunion Modal Styles - Ana localhost'tan açmak için */
+       .modal-overlay {
+         position: fixed;
+         top: 0;
+         left: 0;
+         width: 100%;
+         height: 100%;
+         background: rgba(0, 0, 0, 0.8);
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         z-index: 10000;
+         animation: fadeIn 0.3s ease;
+       }
+
+       @keyframes fadeIn {
+         from { opacity: 0; }
+         to { opacity: 1; }
+       }
+
+       .reunion-modal {
+         z-index: 10000;
+       }
+
+       .reunion-modal-content {
+         max-width: 95vw;
+         max-height: 95vh;
+         width: 1200px;
+         height: 800px;
+         margin: 2.5vh auto;
+         display: flex;
+         flex-direction: column;
+         background: #1a1a2e;
+         border-radius: 20px;
+         overflow: hidden;
+         box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+       }
+
+       .reunion-modal-header {
+         background: #d4af37;
+         color: #1a1a2e;
+         padding: 20px;
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+       }
+
+       .reunion-modal-title {
+         margin: 0;
+         font-size: 1.5em;
+         font-weight: 600;
+       }
+
+       .reunion-modal-close {
+         background: none;
+         border: none;
+         color: #1a1a2e;
+         font-size: 24px;
+         cursor: pointer;
+         padding: 5px;
+         border-radius: 50%;
+         width: 40px;
+         height: 40px;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         transition: background 0.3s ease;
+       }
+
+       .reunion-modal-close:hover {
+         background: rgba(26, 26, 46, 0.1);
+       }
+
+       .reunion-iframe-container {
+         flex: 1;
+         padding: 0;
+         overflow: hidden;
+       }
+
+       .reunion-iframe {
+         width: 100%;
+         height: 100%;
+         border: none;
+       }
+
+       .iframe-loading {
+         position: absolute;
+         top: 50%;
+         left: 50%;
+         transform: translate(-50%, -50%);
+         text-align: center;
+         color: #d4af37;
+         z-index: 1;
+       }
+
+       .loading-spinner {
+         width: 40px;
+         height: 40px;
+         border: 4px solid rgba(212, 175, 55, 0.3);
+         border-top: 4px solid #d4af37;
+         border-radius: 50%;
+         animation: spin 1s linear infinite;
+         margin: 0 auto 15px;
+       }
+
+       @keyframes spin {
+         0% { transform: rotate(0deg); }
+         100% { transform: rotate(360deg); }
+       }
+
+       .iframe-error {
+         position: absolute;
+         top: 50%;
+         left: 50%;
+         transform: translate(-50%, -50%);
+         text-align: center;
+         color: #ff6b6b;
+         z-index: 1;
+       }
+
+       /* Reunion modal responsive */
+       @media (max-width: 768px) {
+         .reunion-modal-content {
+           max-width: 98vw;
+           max-height: 98vh;
+           width: 98vw;
+           height: 90vh;
+           margin: 1vh auto;
+         }
+       }
+
+       @media (max-width: 480px) {
+         .reunion-modal-content {
+           max-width: 100vw;
+           max-height: 100vh;
+           width: 100vw;
+           height: 100vh;
+           margin: 0;
+           border-radius: 0;
+         }
+       }
      </style>
   </head>
   <body>
@@ -391,7 +533,7 @@
               <div class="preview-header">
                                  <h2 class="preview-title">Şablon #1</h2>
                 <div class="preview-actions">
-                                     <a href="http://localhost:5174" target="_blank" class="preview-btn preview-live">Canlı Önizleme</a>
+                                     <button onclick="openReunionInModal('reunion-1', 'Şablon #1 - Romantik Barışma')" class="preview-btn preview-live">Canlı Önizleme</button>
                 </div>
               </div>
               
@@ -437,7 +579,7 @@
               <div class="preview-header">
                                  <h2 class="preview-title">Şablon #2</h2>
                 <div class="preview-actions">
-                                     <a href="http://localhost:5175" target="_blank" class="preview-btn preview-live">Canlı Önizleme</a>
+                                     <button onclick="openReunionInModal('reunion-2', 'Şablon #2 - Özel Mesajlar')" class="preview-btn preview-live">Canlı Önizleme</button>
                 </div>
               </div>
               
@@ -483,7 +625,7 @@
               <div class="preview-header">
                                  <h2 class="preview-title">Şablon #3</h2>
                 <div class="preview-actions">
-                                     <a href="http://localhost:5176" target="_blank" class="preview-btn preview-live">Canlı Önizleme</a>
+                                     <button onclick="openReunionInModal('reunion-3', 'Şablon #3 - Gizli Bahçemiz')" class="preview-btn preview-live">Canlı Önizleme</button>
                 </div>
               </div>
               
@@ -545,6 +687,85 @@
       </div>
     </footer>
 
+    <!-- JavaScript for Reunion Modals -->
+    <script>
+      function openReunionInModal(reunionType, title) {
+        // Modal oluştur
+        const modal = document.createElement('div');
+        modal.className = 'modal-overlay reunion-modal';
+        modal.setAttribute('aria-hidden', 'false');
+        modal.innerHTML = `
+          <div class="reunion-modal-content" role="dialog" aria-modal="true" aria-labelledby="reunion-title">
+            <div class="reunion-modal-header">
+              <h4 id="reunion-title" class="reunion-modal-title">${title}</h4>
+              <button class="reunion-modal-close" aria-label="Reunion modalını kapat" onclick="closeReunionModal()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+            <div class="reunion-iframe-container">
+              <div class="iframe-loading" id="loading-${reunionType}">
+                <div class="loading-spinner"></div>
+                <p>Yükleniyor...</p>
+              </div>
+              <iframe 
+                src="./${reunionType}/dist/index.html" 
+                class="reunion-iframe"
+                title="${title}"
+                frameborder="0"
+                allowfullscreen
+                onload="hideLoading('${reunionType}')"
+                onerror="showError('${reunionType}')">
+              </iframe>
+            </div>
+          </div>
+        `;
+
+        // Modal'ı sayfaya ekle
+        document.body.appendChild(modal);
+
+        // ESC tuşu ile kapatma
+        const handleEsc = (e) => {
+          if (e.key === 'Escape') {
+            closeReunionModal();
+            document.removeEventListener('keydown', handleEsc);
+          }
+        };
+        document.addEventListener('keydown', handleEsc);
+
+        // Modal dışına tıklayınca kapat
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            closeReunionModal();
+          }
+        });
+
+        console.log(`${title} ana localhost'tan açıldı!`);
+      }
+
+      function closeReunionModal() {
+        const modal = document.querySelector('.reunion-modal');
+        if (modal) {
+          modal.remove();
+        }
+      }
+
+      function hideLoading(reunionType) {
+        const loading = document.getElementById(`loading-${reunionType}`);
+        if (loading) {
+          loading.style.display = 'none';
+        }
+      }
+
+      function showError(reunionType) {
+        const loading = document.getElementById(`loading-${reunionType}`);
+        if (loading) {
+          loading.innerHTML = '<div class="iframe-error"><p>❌ Yükleme hatası! Lütfen sayfayı yenileyin.</p></div>';
+        }
+      }
+    </script>
     
   </body>
 </html>

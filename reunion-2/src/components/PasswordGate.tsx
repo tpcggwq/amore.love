@@ -70,7 +70,8 @@ export const PasswordGate: React.FC<PasswordGateProps> = ({ onUnlock }) => {
           
           <button
             type="submit"
-            className="w-full px-8 py-4 bg-gradient-to-r from-gold to-yellow-600 text-black font-semibold rounded-lg hover:from-yellow-400 hover:to-gold transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-gold/50 font-lato golden-shine"
+            className="w-full px-8 py-4 bg-gradient-to-r from-gold to-yellow-600 font-semibold rounded-lg hover:from-yellow-400 hover:to-gold transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-gold/50 font-lato golden-shine"
+            style={{ color: '#D4AF37' }}
           >
             {isUnlocking ? 'Açılıyor...' : 'Gir'}
           </button>

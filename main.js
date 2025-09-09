@@ -31,8 +31,8 @@ class AmoreApp {
     this.renderCategorySections();
     this.setupViewMoreButtons();
     this.setupTemplateCardListeners();
-    this.setupReunionTemplatesButton();
     this.setupPricingButton();
+    this.setupExploreButton(); // Premium Şablonları İncele butonu için
     
     console.log('Initial expanded sections:', this.expandedSections);
   }
@@ -212,16 +212,6 @@ class AmoreApp {
     });
   }
 
-  setupReunionTemplatesButton() {
-    const reunionBtn = document.getElementById('reunion-templates-btn');
-    if (reunionBtn) {
-      reunionBtn.addEventListener('click', () => {
-        console.log('Reunion templates button clicked!');
-        // Burada yeni sayfa açacağız
-        this.createTemplatesPage();
-      });
-    }
-  }
 
   setupPricingButton() {
     const pricingBtn = document.querySelector('[data-action="how-it-works"]');
@@ -233,6 +223,19 @@ class AmoreApp {
       });
     } else {
       console.log('Pricing button not found!');
+    }
+  }
+
+  setupExploreButton() {
+    const exploreBtn = document.querySelector('[data-action="explore"]');
+    if (exploreBtn) {
+      console.log('Explore button found!');
+      exploreBtn.addEventListener('click', () => {
+        console.log('Explore button clicked!');
+        this.createTemplatesPage();
+      });
+    } else {
+      console.log('Explore button not found!');
     }
   }
 

@@ -97,7 +97,7 @@ const PasswordGate: React.FC<PasswordGateProps> = ({ onSuccess, showTransition }
           </form>
 
           <p className="text-rose-gold/60 text-sm mt-8">
-            İpucu: Aramızda sonsuza dek süren nedir?
+          💡 İpucu: çıkma tarihimiz 😊 (1) yaz inceleme olduğu için
           </p>
         </div>
       </div>
